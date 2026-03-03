@@ -1,0 +1,114 @@
+>> /usr/bin/grep -RInF --line-number --color=never --exclude-dir=.git -e tx.origin -e delegatecall -e call{value: -e selfdestruct -e ecrecover -e permit( -e signature -e reentr -e unchecked -e upgrade -e initialize .
+./script/TestnetDeploy.s.sol:30:        address deployerAddr = tx.origin;
+./script/TestnetDeploy.s.sol:100:        insuranceFund.initialize(deployerAddr, address(optionMarket), constants);
+./script/TestnetDeploy.s.sol:114:        optionMarket.initialize(
+./src/tokens/CLETH.sol:203:        unchecked {
+./src/perps/LPPool.sol:91:    /// @notice Whether the trading contract has been initialized
+./src/perps/LPPool.sol:231:    /// @notice Disable initializer on implementation contract
+./src/perps/LPPool.sol:242:    /// @dev Sets up the pool with the given parameters and initializes default fee settings
+./src/perps/LPPool.sol:243:    function initialize(
+./src/perps/LPPool.sol:249:    ) external initializer {
+./src/perps/Factory.sol:127:        LiquidityPool(poolClone).initialize(quoteAsset, PYTH_ADDRESS, pythPriceId, lpName, lpSymbol);
+./src/perps/Factory.sol:131:        PerpetualTrading(payable(tradingClone)).initialize(poolClone, PYTH_ADDRESS, address(quoteAsset), pythPriceId);
+./src/perps/PerpTrading.sol:165:    /// @notice Disable initializer on implementation contract
+./src/perps/PerpTrading.sol:169:    function initialize(address _liquidityPool, address _pyth, address _quoteAsset, bytes32 _priceFeedId) external {
+./src/perps/PerpTrading.sol:171:        if (address(liquidityPool) != address(0)) revert("Already initialized");
+./src/perps/PerpTrading.sol:172:        if (owner() != address(0) && msg.sender != owner()) revert("Already initialized");
+./src/perps/PerpTrading.sol:200:        // Set owner to initializer caller (factory or test harness) so it can transferOwnership
+./src/perps/LimitOrderBook.sol:178:        // Delete order before external calls (prevent reentrancy)
+./src/options/MarginAccount.sol:50:    function initialize(
+./src/options/MarginAccount.sol:57:        require(address(orderbook) == address(0), "Already initialized");
+./src/options/MarginAccount.sol:618:    /// @notice Accept ETH (e.g. for future protocol upgrades)
+./src/options/OptionMarket.sol:52:    function initialize(
+./src/options/OptionMarket.sol:63:        require(address(pyth) == address(0), "Already initialized");
+./src/options/OptionMarket.sol:80:            marginAccount.initialize(
+./src/options/OptionMarket.sol:89:            orderbook.initialize(
+./src/options/OptionMarket.sol:131:    ///      uses provided contract size, initializes market struct, and adds to official markets array.
+./src/options/OptionMarket.sol:132:    ///      Used by initialize() for bootstrap markets and createOfficialMarket() for governance additions.
+./src/options/Orderbook.sol:80:    function initialize(
+./src/options/Orderbook.sol:87:        require(address(marginAccount) == address(0), "Already initialized");
+./src/options/InsuranceFund.sol:19:    function initialize(address admin, address optionMarket, Constants _constants) external {
+./src/options/InsuranceFund.sol:20:        require(!hasRole(DEFAULT_ADMIN_ROLE, admin), "Already initialized");
+./src/instant-execution/InstantExecutionChannel.sol:53:    function initialize(address _owner) external {
+./src/instant-execution/InstantExecutionChannel.sol:54:        if (owner != address(0)) revert("Already initialized");
+./src/instant-execution/InstantExecutionChannel.sol:65:    function reconnectWithSignature(address _sessionKey, uint256 duration, uint256 nonce, bytes calldata signature)
+./src/instant-execution/InstantExecutionChannel.sol:73:        address signer = ECDSA.recover(digest, signature);
+./src/instant-execution/InstantExecutionChannel.sol:110:        bytes calldata signature
+./src/instant-execution/InstantExecutionChannel.sol:116:        address signer = ECDSA.recover(digest, signature);
+./src/instant-execution/InstantExecutionChannel.sol:143:    function batchInstantExecuteWithSignature(BatchItem[] calldata items, uint256 nonce, bytes calldata signature)
+./src/instant-execution/InstantExecutionChannel.sol:151:        // Hash all items for signature
+./src/instant-execution/InstantExecutionChannel.sol:154:        address signer = ECDSA.recover(digest, signature);
+./src/instant-execution/InstantExecutionChannel.sol:183:        (bool success, bytes memory res) = target.call{value: value}(data);
+./src/instant-execution/InstantExecutionChannel.sol:222:        (bool success,) = owner.call{value: amount}("");
+./src/instant-execution/Factory.sol:28:    function deployChannelFor(address user, uint256 nonce, bytes calldata signature)
+./src/instant-execution/Factory.sol:32:        _verifySig(user, nonce, signature);
+./src/instant-execution/Factory.sol:37:    function batchDeployFor(address[] calldata users, uint256[] calldata nonces, bytes[] calldata signatures)
+./src/instant-execution/Factory.sol:41:        require(users.length == nonces.length && users.length == signatures.length, "Length mismatch");
+./src/instant-execution/Factory.sol:46:            _verifySig(users[i], nonces[i], signatures[i]);
+./src/instant-execution/Factory.sol:54:        InstantExecutionChannel(payable(channel)).initialize(user);
+./test/perps/unit/PerpTrading.Admin.t.sol:36:    function test_initialize_setsDependencies() public {
+./test/perps/unit/PerpTrading.Admin.t.sol:42:        newPerpTrading.initialize(address(liquidityPool), address(pyth), address(usdc), ethPriceFeedId);
+./test/perps/unit/LPPoolAdditional.t.sol:32:        // setTradingContract with timelock when already initialized
+./test/perps/unit/LPPoolAdditional.t.sol:33:        // Since tradingContract is already initialized in setUp, this will use timelock
+./test/perps/unit/LPPoolAdditional.t.sol:65:        assertTrue(liquidityPool.tradingContractInitialized(), "Should be initialized");
+./test/perps/unit/LPPoolAdditional.t.sol:101:        assertTrue(liquidityPool.tradingContractInitialized(), "Should be initialized");
+./test/perps/unit/FundingRates.t.sol:304:        assertEq(lastFundingSnapshot, cumulativeBefore, "Funding snapshot should be initialized");
+./test/perps/unit/InstantExecutionFactory.t.sol:14:    // Use deterministic private keys so signatures match recovered user addresses
+./test/perps/unit/InstantExecutionFactory.t.sol:71:        bytes memory signature = abi.encodePacked(r, s, v);
+./test/perps/unit/InstantExecutionFactory.t.sol:74:        address channel = factory.deployChannelFor(user1, nonce, signature);
+./test/perps/unit/InstantExecutionFactory.t.sol:101:        bytes[] memory signatures = new bytes[](2);
+./test/perps/unit/InstantExecutionFactory.t.sol:106:        signatures[0] = abi.encodePacked(r1, s1, v1);
+./test/perps/unit/InstantExecutionFactory.t.sol:111:        signatures[1] = abi.encodePacked(r2, s2, v2);
+./test/perps/unit/InstantExecutionFactory.t.sol:114:        address[] memory channels = factory.batchDeployFor(users, nonces, signatures);
+./test/perps/unit/InstantExecutionFactory.t.sol:126:        bytes[] memory signatures = new bytes[](2);
+./test/perps/unit/InstantExecutionFactory.t.sol:130:        factory.batchDeployFor(users, nonces, signatures);
+./test/perps/unit/InstantExecutionFactory.t.sol:137:        bytes[] memory signatures = new bytes[](count);
+./test/perps/unit/InstantExecutionFactory.t.sol:142:            signatures[i] = "dummy";
+./test/perps/unit/InstantExecutionFactory.t.sol:147:        factory.batchDeployFor(users, nonces, signatures);
+./test/perps/unit/Governance.t.sol:258:        pool.initialize(quoteAsset, address(mockPyth), priceId, "Test LP", "TLP");
+./test/perps/unit/InstantExecutionChannel.t.sol:68:        // Align on-chain owner with the signing key to satisfy signature checks
+./test/perps/unit/InstantExecutionChannel.t.sol:73:        channel.initialize(owner);
+./test/perps/unit/InstantExecutionChannel.t.sol:132:        fresh.initialize(address(0));
+./test/perps/unit/InstantExecutionChannel.t.sol:137:        vm.expectRevert("Already initialized");
+./test/perps/unit/InstantExecutionChannel.t.sol:138:        channel.initialize(owner);
+./test/perps/unit/InstantExecutionChannel.t.sol:183:        bytes memory signature = abi.encodePacked(r, s, v);
+./test/perps/unit/InstantExecutionChannel.t.sol:185:        channel.reconnectWithSignature(sessionKey, duration, nonce, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:207:        bytes memory signature = _signReconnect(address(0), duration, 9);
+./test/perps/unit/InstantExecutionChannel.t.sol:209:        channel.reconnectWithSignature(address(0), duration, 9, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:214:        bytes memory signature = _signReconnect(sessionKey, duration, 4);
+./test/perps/unit/InstantExecutionChannel.t.sol:215:        channel.reconnectWithSignature(sessionKey, duration, 4, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:218:        channel.reconnectWithSignature(sessionKey, duration, 4, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:337:        bytes memory signature = abi.encodePacked(r, s, v);
+./test/perps/unit/InstantExecutionChannel.t.sol:340:        channel.instantExecuteWithSignature(target, 0.1 ether, data, nonce, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:350:        bytes memory signature = _signInstantExecute(target, 0, "", 1, SESSION_PRIVATE_KEY);
+./test/perps/unit/InstantExecutionChannel.t.sol:353:        channel.instantExecuteWithSignature(target, 0, "", 1, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:360:        bytes memory signature = _signInstantExecute(target, 0, "", 1, SESSION_PRIVATE_KEY);
+./test/perps/unit/InstantExecutionChannel.t.sol:362:        // Wrong caller is now allowed if signature is valid
+./test/perps/unit/InstantExecutionChannel.t.sol:363:        bytes memory result = channel.instantExecuteWithSignature(target, 0, "", 1, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:364:        assertEq(result.length, 0, "Should succeed with valid signature");
+./test/perps/unit/InstantExecutionChannel.t.sol:371:        bytes memory signature = _signInstantExecute(target, 0, "", 1, OWNER_PRIVATE_KEY);
+./test/perps/unit/InstantExecutionChannel.t.sol:374:        channel.instantExecuteWithSignature(target, 0, "", 1, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:382:        bytes memory signature = _signInstantExecute(
+./test/perps/unit/InstantExecutionChannel.t.sol:387:            address(mockTarget), 0.1 ether, abi.encodeWithSelector(mockTarget.echo.selector, 1), 12, signature
+./test/perps/unit/InstantExecutionChannel.t.sol:393:            address(mockTarget), 0.1 ether, abi.encodeWithSelector(mockTarget.echo.selector, 1), 12, signature
+./test/perps/unit/InstantExecutionChannel.t.sol:438:        bytes memory signature = _signBatch(items, 5, SESSION_PRIVATE_KEY);
+./test/perps/unit/InstantExecutionChannel.t.sol:441:        bytes[] memory results = channel.batchInstantExecuteWithSignature(items, 5, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:458:        bytes memory signature = _signBatch(items, 7, OWNER_PRIVATE_KEY);
+./test/perps/unit/InstantExecutionChannel.t.sol:461:        channel.batchInstantExecuteWithSignature(items, 7, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:472:        bytes memory signature = _signBatch(items, 8, SESSION_PRIVATE_KEY);
+./test/perps/unit/InstantExecutionChannel.t.sol:475:        // Wrong caller is now allowed if signature is valid
+./test/perps/unit/InstantExecutionChannel.t.sol:476:        bytes[] memory results = channel.batchInstantExecuteWithSignature(items, 8, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:477:        assertEq(results.length, 1, "Should succeed with valid signature");
+./test/perps/unit/InstantExecutionChannel.t.sol:489:        bytes memory signature = _signBatch(items, 9, SESSION_PRIVATE_KEY);
+./test/perps/unit/InstantExecutionChannel.t.sol:492:        channel.batchInstantExecuteWithSignature(items, 9, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:496:        channel.batchInstantExecuteWithSignature(items, 9, signature);
+./test/perps/unit/InstantExecutionChannel.t.sol:577:        (bool success,) = address(channel).call{value: 0.25 ether}("");
+./test/options/unit/PauseGuardian.t.sol:62:        // Test contract is the guardian (from initialize)
+./test/options/unit/CrossMarginLiquidation.t.sol:64:        marginAccount.initialize(orderbook, optionMarket, IPyth(address(pyth)), constants, address(this));
+./test/options/unit/CrossMarginLiquidation.t.sol:65:        optionMarket.initialize(
+./test/options/unit/CrossMarginLiquidation.t.sol:76:        insuranceFund.initialize(address(this), address(optionMarket), constants);
+./test/options/unit/MarginAccountHealth.t.sol:84:        // Wire everything up (OptionMarket.initialize best-effort inits MarginAccount/Orderbook once)
+./test/options/unit/MarginAccountHealth.t.sol:85:        optionMarket.initialize(
+./test/helpers/FullDeploymentOptions.sol:66:        marginAccount.initialize(orderbook, optionMarket, pyth, constants, address(this));
+./test/helpers/FullDeploymentOptions.sol:67:        optionMarket.initialize(
+./test/helpers/FullDeploymentOptions.sol:80:        insuranceFund.initialize(address(this), address(optionMarket), constants);

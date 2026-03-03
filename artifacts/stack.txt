@@ -1,0 +1,1 @@
+STACK: solidity=1 foundry=1 hardhat=0

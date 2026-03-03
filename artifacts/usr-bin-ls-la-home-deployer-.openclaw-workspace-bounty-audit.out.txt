@@ -1,0 +1,9 @@
+>> /usr/bin/ls -la /home/deployer/.openclaw/workspace-bounty/audits/github.com-TheNoobiCat-bf-contracts-20260303-141039
+total 28
+drwxrwxr-x  4 deployer deployer 4096 Mar  3 14:10 .
+drwxrwxr-x 21 deployer deployer 4096 Mar  3 14:10 ..
+drwxrwxr-x  2 deployer deployer 4096 Mar  3 14:10 artifacts
+-rw-rw-r--  1 deployer deployer   32 Mar  3 14:10 .auditsh-run
+-rw-rw-r--  1 deployer deployer 1406 Mar  3 14:10 commands.log
+-rw-rw-r--  1 deployer deployer  714 Mar  3 14:10 REPORT.md
+drwxrwxr-x  6 deployer deployer 4096 Mar  3 14:10 target

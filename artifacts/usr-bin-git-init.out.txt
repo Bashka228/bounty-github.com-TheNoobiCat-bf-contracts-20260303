@@ -1,0 +1,2 @@
+>> /usr/bin/git init
+Initialized empty Git repository in /home/deployer/.openclaw/workspace-bounty/audits/github.com-TheNoobiCat-bf-contracts-20260303-141039/.git/

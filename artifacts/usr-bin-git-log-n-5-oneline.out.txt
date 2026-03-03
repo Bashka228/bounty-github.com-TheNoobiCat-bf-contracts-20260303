@@ -1,0 +1,4 @@
+>> /usr/bin/git log -n 5 --oneline
+e941e0c Add MIT License to the project
+8e40204 Create README.md for BrokerFi Contracts
+8537614 Initial public release of BrokerFi Contracts
